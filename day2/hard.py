@@ -24,25 +24,14 @@ with open("input.txt", "r") as f:
     for char in commands:
         leftover_cmds[char] = leftover_cmds.get(char, 0) + 1
 
-    while len(leftover_cmds) > 0:
-        if current_pos in leftover_cmds:
-            total_distance += 6
-            leftover_cmds[current_pos] = leftover_cmds.get(current_pos, 0) - 1
-            if leftover_cmds.get(current_pos) == 0:
-                del leftover_cmds[current_pos]
-        else:
-            #find max key and current pos diff in a pattern
-            max_diff = 0
-            next_key = ""
-            for key in leftover_cmds.keys():
-                diff = determine_distance(key, current_pos)
-                if diff > max_diff:
-                    max_diff = diff
-                    next_key = key
-            total_distance += max_diff
-            leftover_cmds[next_key] = leftover_cmds.get(next_key, 0) - 1
-            if leftover_cmds.get(next_key) == 0:
-                del leftover_cmds[next_key]
-            current_pos = next_key
+    while leftover_cmds:
+        max_diff = 0
+        next_key = max(leftover_cmds, key=lambda x: determine_distance(x, current_pos))
+        total_distance += determine_distance(next_key, current_pos)
+
+        leftover_cmds[next_key] -= 1
+        if leftover_cmds.get(next_key) == 0:
+            del leftover_cmds[next_key]
+        current_pos = next_key
 
     print(total_distance)
