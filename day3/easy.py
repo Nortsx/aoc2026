@@ -7,15 +7,16 @@ with (open("input.txt", "r") as f):
 
     for i in range(len(forest_map)):
         for j in range(len(forest_map[i])):
-            if forest_map[i][j] == "#":
+            if forest_map[j][i] == "#":
                 #left corner, check others
                 distance = 1
                 while True:
                     if i + distance >= len(forest_map) or j + distance >= len(forest_map[i]):
                         break
-                    if forest_map[i + distance][j + distance] == "#" and forest_map[i + distance][j] == "#" and forest_map[i][j + distance] == "#":
+                    corners = [(j + distance, i),
+                               (j, i + distance),
+                               (j + distance, i + distance),]
+                    if all(forest_map[x][y] == "#" for x,y in corners):
                         squares += 1
                     distance += 1
-
-
     print(squares)
