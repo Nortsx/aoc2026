@@ -7,7 +7,7 @@ def check_diagonal_square(forest_map, i, j):
             corners = [(j + delta_a, i + delta_b),
                        (j + delta_a - delta_b, i + delta_b + delta_a),
                        (j - delta_b, i + delta_a)]
-            if all(forest_map[y][x] == "#" for x, y in corners):
+            if all(forest_map[x][y] == "#" for x, y in corners):
                 local_squares += 1
 
     return local_squares
@@ -21,7 +21,7 @@ with (open("input.txt", "r") as f):
 
     for i in range(len(forest_map)):
         for j in range(len(forest_map[i])):
-            if forest_map[i][j] == "#":
+            if forest_map[j][i] == "#":
                 squares += check_diagonal_square(forest_map, i, j)
 
     print(squares)
